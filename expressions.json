@@ -1,0 +1,1543 @@
+{
+ "version": 1,
+ "epoch": "2026-12-15",
+ "per_session": 5,
+ "exclude_days": 7,
+ "items": [
+  {
+   "id": 0,
+   "en": "How's it going?",
+   "ko": "잘 지내요? / 어떻게 지내요?"
+  },
+  {
+   "id": 1,
+   "en": "Long time no see.",
+   "ko": "오랜만이에요."
+  },
+  {
+   "id": 2,
+   "en": "What have you been up to?",
+   "ko": "요즘 뭐 하고 지냈어요?"
+  },
+  {
+   "id": 3,
+   "en": "Nice to meet you in person.",
+   "ko": "직접 뵙게 되어 반가워요."
+  },
+  {
+   "id": 4,
+   "en": "I've heard a lot about you.",
+   "ko": "말씀 많이 들었어요."
+  },
+  {
+   "id": 5,
+   "en": "How was your weekend?",
+   "ko": "주말 어떻게 보냈어요?"
+  },
+  {
+   "id": 6,
+   "en": "Same as usual.",
+   "ko": "늘 똑같죠 뭐."
+  },
+  {
+   "id": 7,
+   "en": "Not much, just the usual.",
+   "ko": "별일 없어요, 늘 그렇죠."
+  },
+  {
+   "id": 8,
+   "en": "It's been a long day.",
+   "ko": "긴 하루였어요."
+  },
+  {
+   "id": 9,
+   "en": "I'm doing well, thanks for asking.",
+   "ko": "잘 지내요, 물어봐 줘서 고마워요."
+  },
+  {
+   "id": 10,
+   "en": "Please make yourself at home.",
+   "ko": "편하게 계세요."
+  },
+  {
+   "id": 11,
+   "en": "Help yourself.",
+   "ko": "마음껏 드세요."
+  },
+  {
+   "id": 12,
+   "en": "Thanks for having me.",
+   "ko": "초대해 주셔서 감사해요."
+  },
+  {
+   "id": 13,
+   "en": "It was nice talking to you.",
+   "ko": "이야기 나눠서 즐거웠어요."
+  },
+  {
+   "id": 14,
+   "en": "Let's keep in touch.",
+   "ko": "계속 연락하고 지내요."
+  },
+  {
+   "id": 15,
+   "en": "Take care.",
+   "ko": "잘 지내요. / 조심히 가요."
+  },
+  {
+   "id": 16,
+   "en": "Have a good one.",
+   "ko": "좋은 하루 보내세요."
+  },
+  {
+   "id": 17,
+   "en": "See you around.",
+   "ko": "또 봐요."
+  },
+  {
+   "id": 18,
+   "en": "Say hi to your family for me.",
+   "ko": "가족분들께 안부 전해 주세요."
+  },
+  {
+   "id": 19,
+   "en": "I'll let you go.",
+   "ko": "이제 그만 붙잡을게요. (대화를 마무리할 때)"
+  },
+  {
+   "id": 20,
+   "en": "Sorry, could you say that again?",
+   "ko": "죄송해요, 다시 한번 말씀해 주시겠어요?"
+  },
+  {
+   "id": 21,
+   "en": "Could you speak a little more slowly?",
+   "ko": "조금만 천천히 말씀해 주시겠어요?"
+  },
+  {
+   "id": 22,
+   "en": "What do you mean by that?",
+   "ko": "그게 무슨 뜻이에요?"
+  },
+  {
+   "id": 23,
+   "en": "I'm not sure I follow you.",
+   "ko": "제가 잘 이해했는지 모르겠어요."
+  },
+  {
+   "id": 24,
+   "en": "Let me make sure I understand.",
+   "ko": "제가 제대로 이해했는지 확인해 볼게요."
+  },
+  {
+   "id": 25,
+   "en": "So what you're saying is…",
+   "ko": "그러니까 말씀하시는 건…"
+  },
+  {
+   "id": 26,
+   "en": "How do you say this in English?",
+   "ko": "이걸 영어로 어떻게 말해요?"
+  },
+  {
+   "id": 27,
+   "en": "What's the word for it?",
+   "ko": "그걸 뭐라고 하죠?"
+  },
+  {
+   "id": 28,
+   "en": "It's on the tip of my tongue.",
+   "ko": "말이 입안에서 맴도네요."
+  },
+  {
+   "id": 29,
+   "en": "Let me think for a second.",
+   "ko": "잠깐 생각해 볼게요."
+  },
+  {
+   "id": 30,
+   "en": "That's a good question.",
+   "ko": "좋은 질문이에요."
+  },
+  {
+   "id": 31,
+   "en": "I'm sorry, I didn't catch your name.",
+   "ko": "죄송한데, 성함을 잘 못 들었어요."
+  },
+  {
+   "id": 32,
+   "en": "How do you spell that?",
+   "ko": "철자가 어떻게 돼요?"
+  },
+  {
+   "id": 33,
+   "en": "Could you give me an example?",
+   "ko": "예를 하나 들어 주시겠어요?"
+  },
+  {
+   "id": 34,
+   "en": "What I meant was…",
+   "ko": "제가 말하려던 건…"
+  },
+  {
+   "id": 35,
+   "en": "Let me put it another way.",
+   "ko": "다르게 표현해 볼게요."
+  },
+  {
+   "id": 36,
+   "en": "In other words…",
+   "ko": "다시 말해서…"
+  },
+  {
+   "id": 37,
+   "en": "Where was I?",
+   "ko": "제가 어디까지 얘기했죠?"
+  },
+  {
+   "id": 38,
+   "en": "Anyway, back to what I was saying.",
+   "ko": "아무튼, 하던 얘기로 돌아가면."
+  },
+  {
+   "id": 39,
+   "en": "By the way…",
+   "ko": "그런데 말이에요…"
+  },
+  {
+   "id": 40,
+   "en": "Speaking of which…",
+   "ko": "말이 나온 김에…"
+  },
+  {
+   "id": 41,
+   "en": "To be honest…",
+   "ko": "솔직히 말하면…"
+  },
+  {
+   "id": 42,
+   "en": "As far as I know…",
+   "ko": "제가 아는 한…"
+  },
+  {
+   "id": 43,
+   "en": "If I remember correctly…",
+   "ko": "제 기억이 맞다면…"
+  },
+  {
+   "id": 44,
+   "en": "I totally agree.",
+   "ko": "전적으로 동의해요."
+  },
+  {
+   "id": 45,
+   "en": "You have a point.",
+   "ko": "일리가 있네요."
+  },
+  {
+   "id": 46,
+   "en": "I see what you mean.",
+   "ko": "무슨 말인지 알겠어요."
+  },
+  {
+   "id": 47,
+   "en": "I'm not so sure about that.",
+   "ko": "그건 잘 모르겠어요."
+  },
+  {
+   "id": 48,
+   "en": "I see it a little differently.",
+   "ko": "저는 조금 다르게 봐요."
+  },
+  {
+   "id": 49,
+   "en": "That makes sense.",
+   "ko": "말이 되네요. / 이해가 돼요."
+  },
+  {
+   "id": 50,
+   "en": "It depends.",
+   "ko": "상황에 따라 달라요."
+  },
+  {
+   "id": 51,
+   "en": "It's up to you.",
+   "ko": "당신이 정하세요."
+  },
+  {
+   "id": 52,
+   "en": "Either is fine with me.",
+   "ko": "저는 둘 다 괜찮아요."
+  },
+  {
+   "id": 53,
+   "en": "I couldn't agree more.",
+   "ko": "더할 나위 없이 동의해요."
+  },
+  {
+   "id": 54,
+   "en": "Fair enough.",
+   "ko": "그럴 만하네요. / 알겠어요."
+  },
+  {
+   "id": 55,
+   "en": "That's exactly what I was thinking.",
+   "ko": "제가 생각하던 게 바로 그거예요."
+  },
+  {
+   "id": 56,
+   "en": "I'm on the fence about it.",
+   "ko": "아직 결정을 못 했어요."
+  },
+  {
+   "id": 57,
+   "en": "It's not a big deal.",
+   "ko": "별일 아니에요."
+  },
+  {
+   "id": 58,
+   "en": "No worries.",
+   "ko": "걱정 마세요. / 괜찮아요."
+  },
+  {
+   "id": 59,
+   "en": "Don't mention it.",
+   "ko": "천만에요."
+  },
+  {
+   "id": 60,
+   "en": "My pleasure.",
+   "ko": "제가 좋아서 한 일인걸요."
+  },
+  {
+   "id": 61,
+   "en": "I appreciate it.",
+   "ko": "고마워요."
+  },
+  {
+   "id": 62,
+   "en": "Thanks anyway.",
+   "ko": "어쨌든 고마워요."
+  },
+  {
+   "id": 63,
+   "en": "I owe you one.",
+   "ko": "신세 졌네요."
+  },
+  {
+   "id": 64,
+   "en": "You saved my life.",
+   "ko": "덕분에 살았어요."
+  },
+  {
+   "id": 65,
+   "en": "I'm sorry to bother you.",
+   "ko": "귀찮게 해서 죄송해요."
+  },
+  {
+   "id": 66,
+   "en": "Sorry to keep you waiting.",
+   "ko": "기다리게 해서 죄송해요."
+  },
+  {
+   "id": 67,
+   "en": "My apologies for the confusion.",
+   "ko": "혼란을 드려 죄송합니다."
+  },
+  {
+   "id": 68,
+   "en": "I didn't mean to.",
+   "ko": "일부러 그런 건 아니었어요."
+  },
+  {
+   "id": 69,
+   "en": "It won't happen again.",
+   "ko": "다시는 이런 일 없을 거예요."
+  },
+  {
+   "id": 70,
+   "en": "Could you do me a favor?",
+   "ko": "부탁 하나 들어주실 수 있어요?"
+  },
+  {
+   "id": 71,
+   "en": "Would you mind if I opened the window?",
+   "ko": "창문 좀 열어도 될까요?"
+  },
+  {
+   "id": 72,
+   "en": "Do you have a minute?",
+   "ko": "잠깐 시간 있어요?"
+  },
+  {
+   "id": 73,
+   "en": "Can I ask you something?",
+   "ko": "뭐 좀 물어봐도 돼요?"
+  },
+  {
+   "id": 74,
+   "en": "I was wondering if you could help me.",
+   "ko": "혹시 좀 도와주실 수 있을까 해서요."
+  },
+  {
+   "id": 75,
+   "en": "Let me know if you need anything.",
+   "ko": "필요한 거 있으면 말해요."
+  },
+  {
+   "id": 76,
+   "en": "Is there anything I can do?",
+   "ko": "제가 도울 일이 있을까요?"
+  },
+  {
+   "id": 77,
+   "en": "I'll take care of it.",
+   "ko": "제가 처리할게요."
+  },
+  {
+   "id": 78,
+   "en": "Leave it to me.",
+   "ko": "저한테 맡기세요."
+  },
+  {
+   "id": 79,
+   "en": "I'll get back to you on that.",
+   "ko": "그건 확인하고 다시 연락드릴게요."
+  },
+  {
+   "id": 80,
+   "en": "Let me check and get back to you.",
+   "ko": "확인해 보고 연락드릴게요."
+  },
+  {
+   "id": 81,
+   "en": "I'm on my way.",
+   "ko": "가는 중이에요."
+  },
+  {
+   "id": 82,
+   "en": "I'm running a little late.",
+   "ko": "조금 늦을 것 같아요."
+  },
+  {
+   "id": 83,
+   "en": "Sorry, I got held up.",
+   "ko": "죄송해요, 일이 좀 생겨서 늦었어요."
+  },
+  {
+   "id": 84,
+   "en": "Traffic was terrible.",
+   "ko": "차가 엄청 막혔어요."
+  },
+  {
+   "id": 85,
+   "en": "What time works for you?",
+   "ko": "몇 시가 편하세요?"
+  },
+  {
+   "id": 86,
+   "en": "Does Tuesday work for you?",
+   "ko": "화요일 괜찮으세요?"
+  },
+  {
+   "id": 87,
+   "en": "Let's play it by ear.",
+   "ko": "상황 봐 가면서 정해요."
+  },
+  {
+   "id": 88,
+   "en": "Can we reschedule?",
+   "ko": "일정을 다시 잡을 수 있을까요?"
+  },
+  {
+   "id": 89,
+   "en": "Something came up.",
+   "ko": "일이 좀 생겼어요."
+  },
+  {
+   "id": 90,
+   "en": "I'm booked solid this week.",
+   "ko": "이번 주는 일정이 꽉 찼어요."
+  },
+  {
+   "id": 91,
+   "en": "I'll pencil it in.",
+   "ko": "일단 잠정적으로 잡아 둘게요."
+  },
+  {
+   "id": 92,
+   "en": "Let's grab a coffee sometime.",
+   "ko": "언제 커피 한잔해요."
+  },
+  {
+   "id": 93,
+   "en": "Are you free this weekend?",
+   "ko": "이번 주말에 시간 있어요?"
+  },
+  {
+   "id": 94,
+   "en": "I'm afraid I can't make it.",
+   "ko": "아쉽지만 못 갈 것 같아요."
+  },
+  {
+   "id": 95,
+   "en": "Count me in.",
+   "ko": "저도 낄게요."
+  },
+  {
+   "id": 96,
+   "en": "I'll pass this time.",
+   "ko": "이번엔 빠질게요."
+  },
+  {
+   "id": 97,
+   "en": "Maybe next time.",
+   "ko": "다음에 해요."
+  },
+  {
+   "id": 98,
+   "en": "That sounds like a plan.",
+   "ko": "좋은 생각이에요. 그렇게 해요."
+  },
+  {
+   "id": 99,
+   "en": "Could I get a coffee to go?",
+   "ko": "커피 포장해 갈 수 있을까요?"
+  },
+  {
+   "id": 100,
+   "en": "For here or to go?",
+   "ko": "드시고 가세요, 가져가세요?"
+  },
+  {
+   "id": 101,
+   "en": "I'll have the same.",
+   "ko": "저도 같은 걸로 할게요."
+  },
+  {
+   "id": 102,
+   "en": "What do you recommend?",
+   "ko": "뭘 추천하세요?"
+  },
+  {
+   "id": 103,
+   "en": "Could we get the check, please?",
+   "ko": "계산서 좀 주시겠어요?"
+  },
+  {
+   "id": 104,
+   "en": "Can we split the bill?",
+   "ko": "나눠서 계산해도 될까요?"
+  },
+  {
+   "id": 105,
+   "en": "It's on me.",
+   "ko": "제가 살게요."
+  },
+  {
+   "id": 106,
+   "en": "Let me get this one.",
+   "ko": "이번엔 제가 낼게요."
+  },
+  {
+   "id": 107,
+   "en": "Could I have some more water?",
+   "ko": "물 좀 더 주시겠어요?"
+  },
+  {
+   "id": 108,
+   "en": "I'm allergic to nuts.",
+   "ko": "저는 견과류 알레르기가 있어요."
+  },
+  {
+   "id": 109,
+   "en": "Is this seat taken?",
+   "ko": "이 자리 주인 있어요?"
+  },
+  {
+   "id": 110,
+   "en": "I'm just looking, thanks.",
+   "ko": "그냥 둘러보는 중이에요, 고마워요."
+  },
+  {
+   "id": 111,
+   "en": "Do you have this in a different size?",
+   "ko": "이거 다른 사이즈 있어요?"
+  },
+  {
+   "id": 112,
+   "en": "Can I try this on?",
+   "ko": "이거 입어 봐도 돼요?"
+  },
+  {
+   "id": 113,
+   "en": "I'd like to return this.",
+   "ko": "이거 반품하고 싶어요."
+  },
+  {
+   "id": 114,
+   "en": "Do you take credit cards?",
+   "ko": "카드 되나요?"
+  },
+  {
+   "id": 115,
+   "en": "Is there a discount on this?",
+   "ko": "이거 할인 되나요?"
+  },
+  {
+   "id": 116,
+   "en": "Excuse me, how do I get to the station?",
+   "ko": "실례지만, 역에 어떻게 가요?"
+  },
+  {
+   "id": 117,
+   "en": "Is it within walking distance?",
+   "ko": "걸어갈 수 있는 거리예요?"
+  },
+  {
+   "id": 118,
+   "en": "How long does it take to get there?",
+   "ko": "거기까지 얼마나 걸려요?"
+  },
+  {
+   "id": 119,
+   "en": "I think I'm lost.",
+   "ko": "길을 잃은 것 같아요."
+  },
+  {
+   "id": 120,
+   "en": "Could you show me on the map?",
+   "ko": "지도에서 보여 주시겠어요?"
+  },
+  {
+   "id": 121,
+   "en": "Take a left at the second light.",
+   "ko": "두 번째 신호등에서 왼쪽으로 가세요."
+  },
+  {
+   "id": 122,
+   "en": "It's just around the corner.",
+   "ko": "바로 모퉁이 돌면 있어요."
+  },
+  {
+   "id": 123,
+   "en": "Could you take me to this address?",
+   "ko": "이 주소로 가 주시겠어요?"
+  },
+  {
+   "id": 124,
+   "en": "Please drop me off here.",
+   "ko": "여기서 내려 주세요."
+  },
+  {
+   "id": 125,
+   "en": "Keep the change.",
+   "ko": "잔돈은 가지세요."
+  },
+  {
+   "id": 126,
+   "en": "I'd like to check in, please.",
+   "ko": "체크인하려고요."
+  },
+  {
+   "id": 127,
+   "en": "I have a reservation under Kim.",
+   "ko": "김이라는 이름으로 예약했어요."
+  },
+  {
+   "id": 128,
+   "en": "What time is checkout?",
+   "ko": "체크아웃은 몇 시예요?"
+  },
+  {
+   "id": 129,
+   "en": "Could I get a late checkout?",
+   "ko": "체크아웃을 늦게 해도 될까요?"
+  },
+  {
+   "id": 130,
+   "en": "The Wi-Fi isn't working in my room.",
+   "ko": "방에서 와이파이가 안 돼요."
+  },
+  {
+   "id": 131,
+   "en": "Could I get an aisle seat?",
+   "ko": "통로 쪽 자리로 주시겠어요?"
+  },
+  {
+   "id": 132,
+   "en": "My flight was delayed.",
+   "ko": "제 비행기가 지연됐어요."
+  },
+  {
+   "id": 133,
+   "en": "I missed my connecting flight.",
+   "ko": "연결편을 놓쳤어요."
+  },
+  {
+   "id": 134,
+   "en": "My luggage didn't arrive.",
+   "ko": "제 짐이 안 나왔어요."
+  },
+  {
+   "id": 135,
+   "en": "I'm here on business.",
+   "ko": "출장 왔어요."
+  },
+  {
+   "id": 136,
+   "en": "I'm here for a conference.",
+   "ko": "학회 때문에 왔어요."
+  },
+  {
+   "id": 137,
+   "en": "What brings you here?",
+   "ko": "여긴 어쩐 일로 오셨어요?"
+  },
+  {
+   "id": 138,
+   "en": "How long are you staying?",
+   "ko": "얼마나 머무르세요?"
+  },
+  {
+   "id": 139,
+   "en": "What do you do for a living?",
+   "ko": "무슨 일 하세요?"
+  },
+  {
+   "id": 140,
+   "en": "I work at a hospital.",
+   "ko": "병원에서 일해요."
+  },
+  {
+   "id": 141,
+   "en": "I'm a doctor.",
+   "ko": "저는 의사예요."
+  },
+  {
+   "id": 142,
+   "en": "I mainly work with patients.",
+   "ko": "주로 환자를 봐요."
+  },
+  {
+   "id": 143,
+   "en": "I also teach part-time.",
+   "ko": "강의도 조금 해요."
+  },
+  {
+   "id": 144,
+   "en": "How long have you been working there?",
+   "ko": "거기서 일한 지 얼마나 됐어요?"
+  },
+  {
+   "id": 145,
+   "en": "I've been in this field for over twenty years.",
+   "ko": "이 분야에 20년 넘게 있었어요."
+  },
+  {
+   "id": 146,
+   "en": "It's demanding, but rewarding.",
+   "ko": "힘들지만 보람 있어요."
+  },
+  {
+   "id": 147,
+   "en": "I'm swamped with work these days.",
+   "ko": "요즘 일에 파묻혀 있어요."
+  },
+  {
+   "id": 148,
+   "en": "I'm working on a new paper.",
+   "ko": "새 논문을 쓰고 있어요."
+  },
+  {
+   "id": 149,
+   "en": "We're still analyzing the data.",
+   "ko": "아직 데이터를 분석하고 있어요."
+  },
+  {
+   "id": 150,
+   "en": "The deadline is coming up.",
+   "ko": "마감이 다가오고 있어요."
+  },
+  {
+   "id": 151,
+   "en": "I'm behind schedule.",
+   "ko": "일정보다 늦어지고 있어요."
+  },
+  {
+   "id": 152,
+   "en": "We're on track.",
+   "ko": "계획대로 잘 가고 있어요."
+  },
+  {
+   "id": 153,
+   "en": "Let's get started.",
+   "ko": "시작합시다."
+  },
+  {
+   "id": 154,
+   "en": "Let's get down to business.",
+   "ko": "본론으로 들어가죠."
+  },
+  {
+   "id": 155,
+   "en": "Shall we move on to the next item?",
+   "ko": "다음 안건으로 넘어갈까요?"
+  },
+  {
+   "id": 156,
+   "en": "Could you elaborate on that?",
+   "ko": "그 부분을 좀 더 자세히 설명해 주시겠어요?"
+  },
+  {
+   "id": 157,
+   "en": "I'd like to add something.",
+   "ko": "한 가지 덧붙이고 싶어요."
+  },
+  {
+   "id": 158,
+   "en": "Can I jump in here?",
+   "ko": "제가 여기서 한마디 해도 될까요?"
+  },
+  {
+   "id": 159,
+   "en": "Let me finish my point.",
+   "ko": "제 말 좀 마저 할게요."
+  },
+  {
+   "id": 160,
+   "en": "Let's take a short break.",
+   "ko": "잠깐 쉬었다 하죠."
+  },
+  {
+   "id": 161,
+   "en": "Let's wrap it up.",
+   "ko": "마무리합시다."
+  },
+  {
+   "id": 162,
+   "en": "To sum up…",
+   "ko": "요약하자면…"
+  },
+  {
+   "id": 163,
+   "en": "Thank you for your time.",
+   "ko": "시간 내 주셔서 감사합니다."
+  },
+  {
+   "id": 164,
+   "en": "Any questions so far?",
+   "ko": "지금까지 질문 있으세요?"
+  },
+  {
+   "id": 165,
+   "en": "That's beyond the scope of this study.",
+   "ko": "그건 이번 연구의 범위를 벗어나요."
+  },
+  {
+   "id": 166,
+   "en": "That's a limitation of our study.",
+   "ko": "그게 저희 연구의 한계예요."
+  },
+  {
+   "id": 167,
+   "en": "The results were statistically significant.",
+   "ko": "결과는 통계적으로 유의했어요."
+  },
+  {
+   "id": 168,
+   "en": "More research is needed.",
+   "ko": "더 많은 연구가 필요해요."
+  },
+  {
+   "id": 169,
+   "en": "Thank you for the great presentation.",
+   "ko": "좋은 발표 감사합니다."
+  },
+  {
+   "id": 170,
+   "en": "I enjoyed your talk.",
+   "ko": "발표 잘 들었어요."
+  },
+  {
+   "id": 171,
+   "en": "I have a quick question about your slide.",
+   "ko": "슬라이드에 대해 짧은 질문이 있어요."
+  },
+  {
+   "id": 172,
+   "en": "Could you go back to the previous slide?",
+   "ko": "이전 슬라이드로 돌아가 주시겠어요?"
+  },
+  {
+   "id": 173,
+   "en": "I'll send you an email later.",
+   "ko": "나중에 이메일 보낼게요."
+  },
+  {
+   "id": 174,
+   "en": "Did you get my email?",
+   "ko": "제 이메일 받으셨어요?"
+  },
+  {
+   "id": 175,
+   "en": "I'll keep you posted.",
+   "ko": "계속 소식 알려 드릴게요."
+  },
+  {
+   "id": 176,
+   "en": "Please find the file attached.",
+   "ko": "첨부 파일 확인해 주세요."
+  },
+  {
+   "id": 177,
+   "en": "Sorry for the late reply.",
+   "ko": "답장이 늦어서 죄송해요."
+  },
+  {
+   "id": 178,
+   "en": "Could I speak to Dr. Kim, please?",
+   "ko": "김 선생님과 통화할 수 있을까요?"
+  },
+  {
+   "id": 179,
+   "en": "Who's calling, please?",
+   "ko": "누구시라고 전해 드릴까요?"
+  },
+  {
+   "id": 180,
+   "en": "Hold on a second, please.",
+   "ko": "잠시만 기다려 주세요."
+  },
+  {
+   "id": 181,
+   "en": "Can I leave a message?",
+   "ko": "메시지 남겨도 될까요?"
+  },
+  {
+   "id": 182,
+   "en": "You're breaking up.",
+   "ko": "소리가 끊겨요."
+  },
+  {
+   "id": 183,
+   "en": "Can you hear me okay?",
+   "ko": "제 말 잘 들려요?"
+  },
+  {
+   "id": 184,
+   "en": "I'll call you back.",
+   "ko": "다시 전화할게요."
+  },
+  {
+   "id": 185,
+   "en": "Sorry, I think I have the wrong number.",
+   "ko": "죄송해요, 전화를 잘못 건 것 같아요."
+  },
+  {
+   "id": 186,
+   "en": "How are you feeling today?",
+   "ko": "오늘 몸은 좀 어떠세요?"
+  },
+  {
+   "id": 187,
+   "en": "Where does it hurt?",
+   "ko": "어디가 아프세요?"
+  },
+  {
+   "id": 188,
+   "en": "When did the pain start?",
+   "ko": "통증이 언제 시작됐어요?"
+  },
+  {
+   "id": 189,
+   "en": "Take a deep breath.",
+   "ko": "숨을 깊게 들이쉬세요."
+  },
+  {
+   "id": 190,
+   "en": "You'll feel a little pressure.",
+   "ko": "약간 눌리는 느낌이 들 거예요."
+  },
+  {
+   "id": 191,
+   "en": "There's nothing to worry about.",
+   "ko": "걱정하실 것 없어요."
+  },
+  {
+   "id": 192,
+   "en": "You're recovering well.",
+   "ko": "잘 회복하고 계세요."
+  },
+  {
+   "id": 193,
+   "en": "I'm feeling under the weather.",
+   "ko": "몸이 좀 안 좋아요."
+  },
+  {
+   "id": 194,
+   "en": "I think I'm coming down with a cold.",
+   "ko": "감기 기운이 있는 것 같아요."
+  },
+  {
+   "id": 195,
+   "en": "I didn't sleep well last night.",
+   "ko": "어젯밤에 잠을 잘 못 잤어요."
+  },
+  {
+   "id": 196,
+   "en": "I'm exhausted.",
+   "ko": "완전히 지쳤어요."
+  },
+  {
+   "id": 197,
+   "en": "I need to get some fresh air.",
+   "ko": "바람 좀 쐬어야겠어요."
+  },
+  {
+   "id": 198,
+   "en": "I'm trying to cut down on sugar.",
+   "ko": "설탕을 줄이려고 하고 있어요."
+  },
+  {
+   "id": 199,
+   "en": "I try to work out three times a week.",
+   "ko": "일주일에 세 번 운동하려고 해요."
+  },
+  {
+   "id": 200,
+   "en": "I've been meaning to start running.",
+   "ko": "달리기를 시작하려고 벼르고 있었어요."
+  },
+  {
+   "id": 201,
+   "en": "I'm so glad to hear that.",
+   "ko": "그 말 들으니 정말 기뻐요."
+  },
+  {
+   "id": 202,
+   "en": "That's great news!",
+   "ko": "정말 좋은 소식이네요!"
+  },
+  {
+   "id": 203,
+   "en": "Congratulations on your promotion!",
+   "ko": "승진 축하해요!"
+  },
+  {
+   "id": 204,
+   "en": "You must be so proud.",
+   "ko": "정말 뿌듯하시겠어요."
+  },
+  {
+   "id": 205,
+   "en": "I'm sorry to hear that.",
+   "ko": "그 말을 들으니 안타깝네요."
+  },
+  {
+   "id": 206,
+   "en": "That must have been hard.",
+   "ko": "정말 힘드셨겠어요."
+  },
+  {
+   "id": 207,
+   "en": "Hang in there.",
+   "ko": "조금만 버텨요. 힘내요."
+  },
+  {
+   "id": 208,
+   "en": "I'm here for you.",
+   "ko": "제가 곁에 있을게요."
+  },
+  {
+   "id": 209,
+   "en": "Things will get better.",
+   "ko": "좋아질 거예요."
+  },
+  {
+   "id": 210,
+   "en": "What a relief!",
+   "ko": "정말 다행이에요!"
+  },
+  {
+   "id": 211,
+   "en": "I can't believe it!",
+   "ko": "믿을 수가 없어요!"
+  },
+  {
+   "id": 212,
+   "en": "You've got to be kidding me.",
+   "ko": "농담이죠?"
+  },
+  {
+   "id": 213,
+   "en": "That's hilarious.",
+   "ko": "진짜 웃기네요."
+  },
+  {
+   "id": 214,
+   "en": "I'm a little nervous.",
+   "ko": "좀 긴장돼요."
+  },
+  {
+   "id": 215,
+   "en": "I'm looking forward to it.",
+   "ko": "정말 기대돼요."
+  },
+  {
+   "id": 216,
+   "en": "I can't wait.",
+   "ko": "너무 기다려져요."
+  },
+  {
+   "id": 217,
+   "en": "It's driving me crazy.",
+   "ko": "그것 때문에 미치겠어요."
+  },
+  {
+   "id": 218,
+   "en": "I'm fed up with it.",
+   "ko": "이제 지긋지긋해요."
+  },
+  {
+   "id": 219,
+   "en": "I'm not in the mood.",
+   "ko": "그럴 기분이 아니에요."
+  },
+  {
+   "id": 220,
+   "en": "I'm stressed out.",
+   "ko": "스트레스를 많이 받았어요."
+  },
+  {
+   "id": 221,
+   "en": "I need to blow off some steam.",
+   "ko": "스트레스 좀 풀어야겠어요."
+  },
+  {
+   "id": 222,
+   "en": "It's beautiful out today.",
+   "ko": "오늘 날씨 정말 좋네요."
+  },
+  {
+   "id": 223,
+   "en": "It's freezing this morning.",
+   "ko": "오늘 아침 정말 추워요."
+  },
+  {
+   "id": 224,
+   "en": "It looks like it's going to rain.",
+   "ko": "비가 올 것 같아요."
+  },
+  {
+   "id": 225,
+   "en": "I hope it clears up by the weekend.",
+   "ko": "주말까지는 날이 개면 좋겠어요."
+  },
+  {
+   "id": 226,
+   "en": "I'm not a morning person.",
+   "ko": "저는 아침형 인간이 아니에요."
+  },
+  {
+   "id": 227,
+   "en": "What do you like to do in your free time?",
+   "ko": "시간 날 때 뭐 하는 거 좋아해요?"
+  },
+  {
+   "id": 228,
+   "en": "I'm really into hiking these days.",
+   "ko": "요즘 등산에 푹 빠져 있어요."
+  },
+  {
+   "id": 229,
+   "en": "I'm not really into sports.",
+   "ko": "운동 경기는 별로 안 좋아해요."
+  },
+  {
+   "id": 230,
+   "en": "Have you seen any good movies lately?",
+   "ko": "요즘 괜찮은 영화 본 거 있어요?"
+  },
+  {
+   "id": 231,
+   "en": "I've been binge-watching a series.",
+   "ko": "요즘 드라마를 몰아서 보고 있어요."
+  },
+  {
+   "id": 232,
+   "en": "What kind of music do you listen to?",
+   "ko": "어떤 음악 들어요?"
+  },
+  {
+   "id": 233,
+   "en": "I used to play the guitar.",
+   "ko": "예전에 기타를 쳤어요."
+  },
+  {
+   "id": 234,
+   "en": "I've always wanted to try that.",
+   "ko": "그거 늘 해 보고 싶었어요."
+  },
+  {
+   "id": 235,
+   "en": "Have you ever been to Korea?",
+   "ko": "한국에 가 본 적 있어요?"
+  },
+  {
+   "id": 236,
+   "en": "You should definitely try Korean barbecue.",
+   "ko": "한국식 고기구이는 꼭 드셔 보세요."
+  },
+  {
+   "id": 237,
+   "en": "It's a must-see.",
+   "ko": "꼭 봐야 하는 곳이에요."
+  },
+  {
+   "id": 238,
+   "en": "It's worth a visit.",
+   "ko": "가 볼 만해요."
+  },
+  {
+   "id": 239,
+   "en": "It's a bit touristy.",
+   "ko": "좀 관광지 느낌이 나요."
+  },
+  {
+   "id": 240,
+   "en": "It's off the beaten path.",
+   "ko": "잘 알려지지 않은 곳이에요."
+  },
+  {
+   "id": 241,
+   "en": "I'd highly recommend it.",
+   "ko": "강력히 추천해요."
+  },
+  {
+   "id": 242,
+   "en": "I can show you around.",
+   "ko": "제가 구경시켜 드릴게요."
+  },
+  {
+   "id": 243,
+   "en": "Do you have any plans for the holidays?",
+   "ko": "연휴에 계획 있어요?"
+  },
+  {
+   "id": 244,
+   "en": "I'm going to visit my parents.",
+   "ko": "부모님 뵈러 갈 거예요."
+  },
+  {
+   "id": 245,
+   "en": "How old are your kids?",
+   "ko": "아이들은 몇 살이에요?"
+  },
+  {
+   "id": 246,
+   "en": "They grow up so fast.",
+   "ko": "애들은 정말 빨리 커요."
+  },
+  {
+   "id": 247,
+   "en": "We're thinking about moving.",
+   "ko": "이사를 생각하고 있어요."
+  },
+  {
+   "id": 248,
+   "en": "It's a long story.",
+   "ko": "얘기하자면 길어요."
+  },
+  {
+   "id": 249,
+   "en": "To make a long story short…",
+   "ko": "간단히 말하면…"
+  },
+  {
+   "id": 250,
+   "en": "It slipped my mind.",
+   "ko": "깜빡 잊었어요."
+  },
+  {
+   "id": 251,
+   "en": "I'll keep that in mind.",
+   "ko": "명심할게요."
+  },
+  {
+   "id": 252,
+   "en": "It's not my cup of tea.",
+   "ko": "제 취향은 아니에요."
+  },
+  {
+   "id": 253,
+   "en": "It's a piece of cake.",
+   "ko": "식은 죽 먹기예요."
+  },
+  {
+   "id": 254,
+   "en": "Better late than never.",
+   "ko": "늦더라도 안 하는 것보다는 낫죠."
+  },
+  {
+   "id": 255,
+   "en": "Let's call it a day.",
+   "ko": "오늘은 여기까지 하죠."
+  },
+  {
+   "id": 256,
+   "en": "I'm all ears.",
+   "ko": "잘 듣고 있어요. 말해 보세요."
+  },
+  {
+   "id": 257,
+   "en": "Keep up the good work.",
+   "ko": "지금처럼 계속 잘해 주세요."
+  },
+  {
+   "id": 258,
+   "en": "You did a great job.",
+   "ko": "정말 잘했어요."
+  },
+  {
+   "id": 259,
+   "en": "I'm proud of you.",
+   "ko": "정말 자랑스러워요."
+  },
+  {
+   "id": 260,
+   "en": "Don't be so hard on yourself.",
+   "ko": "너무 자책하지 마세요."
+  },
+  {
+   "id": 261,
+   "en": "It's not the end of the world.",
+   "ko": "세상이 끝난 것도 아닌데요."
+  },
+  {
+   "id": 262,
+   "en": "Give it a try.",
+   "ko": "한번 해 보세요."
+  },
+  {
+   "id": 263,
+   "en": "It's worth a shot.",
+   "ko": "해 볼 만해요."
+  },
+  {
+   "id": 264,
+   "en": "Let's see how it goes.",
+   "ko": "어떻게 되는지 지켜봐요."
+  },
+  {
+   "id": 265,
+   "en": "I'll do my best.",
+   "ko": "최선을 다할게요."
+  },
+  {
+   "id": 266,
+   "en": "I'm doing it the hard way.",
+   "ko": "제가 일을 어렵게 하고 있네요."
+  },
+  {
+   "id": 267,
+   "en": "Easier said than done.",
+   "ko": "말이야 쉽죠."
+  },
+  {
+   "id": 268,
+   "en": "I'm on it.",
+   "ko": "지금 하고 있어요. / 바로 할게요."
+  },
+  {
+   "id": 269,
+   "en": "I'll figure it out.",
+   "ko": "제가 알아서 해결해 볼게요."
+  },
+  {
+   "id": 270,
+   "en": "I ran out of time.",
+   "ko": "시간이 모자랐어요."
+  },
+  {
+   "id": 271,
+   "en": "I'm running out of battery.",
+   "ko": "배터리가 다 돼 가요."
+  },
+  {
+   "id": 272,
+   "en": "Could you keep an eye on my bag?",
+   "ko": "제 가방 좀 봐 주시겠어요?"
+  },
+  {
+   "id": 273,
+   "en": "I'll be right back.",
+   "ko": "금방 올게요."
+  },
+  {
+   "id": 274,
+   "en": "Excuse me, could I get past?",
+   "ko": "실례합니다, 좀 지나가도 될까요?"
+  },
+  {
+   "id": 275,
+   "en": "After you.",
+   "ko": "먼저 가세요."
+  },
+  {
+   "id": 276,
+   "en": "Watch your step.",
+   "ko": "발밑 조심하세요."
+  },
+  {
+   "id": 277,
+   "en": "Bless you.",
+   "ko": "(재채기한 사람에게) 몸조심하세요."
+  },
+  {
+   "id": 278,
+   "en": "Here you go.",
+   "ko": "여기 있어요."
+  },
+  {
+   "id": 279,
+   "en": "That'll be all, thanks.",
+   "ko": "그거면 됐어요, 고마워요."
+  },
+  {
+   "id": 280,
+   "en": "It was worth the wait.",
+   "ko": "기다린 보람이 있었어요."
+  },
+  {
+   "id": 281,
+   "en": "I couldn't have done it without you.",
+   "ko": "당신 없이는 못 했을 거예요."
+  },
+  {
+   "id": 282,
+   "en": "What would you do if you were me?",
+   "ko": "당신이 저라면 어떻게 하겠어요?"
+  },
+  {
+   "id": 283,
+   "en": "Can I get your opinion on something?",
+   "ko": "뭐 좀 의견을 여쭤봐도 될까요?"
+  },
+  {
+   "id": 284,
+   "en": "What's your take on this?",
+   "ko": "이것에 대해 어떻게 생각해요?"
+  },
+  {
+   "id": 285,
+   "en": "I'd rather not talk about it.",
+   "ko": "그 얘기는 안 했으면 해요."
+  },
+  {
+   "id": 286,
+   "en": "Let's agree to disagree.",
+   "ko": "서로 생각이 다르다는 걸 인정합시다."
+  },
+  {
+   "id": 287,
+   "en": "I changed my mind.",
+   "ko": "마음이 바뀌었어요."
+  },
+  {
+   "id": 288,
+   "en": "I'll think about it.",
+   "ko": "생각해 볼게요."
+  },
+  {
+   "id": 289,
+   "en": "Let me sleep on it.",
+   "ko": "하룻밤 자면서 생각해 볼게요."
+  },
+  {
+   "id": 290,
+   "en": "I'm all set.",
+   "ko": "준비 다 됐어요."
+  },
+  {
+   "id": 291,
+   "en": "Are you ready to order?",
+   "ko": "주문하시겠어요?"
+  },
+  {
+   "id": 292,
+   "en": "I'm still deciding.",
+   "ko": "아직 고르는 중이에요."
+  },
+  {
+   "id": 293,
+   "en": "It smells delicious.",
+   "ko": "냄새 정말 좋네요."
+  },
+  {
+   "id": 294,
+   "en": "I'm full.",
+   "ko": "배불러요."
+  },
+  {
+   "id": 295,
+   "en": "I'm starving.",
+   "ko": "배고파 죽겠어요."
+  },
+  {
+   "id": 296,
+   "en": "This is exactly what I needed.",
+   "ko": "딱 제가 필요했던 거예요."
+  },
+  {
+   "id": 297,
+   "en": "How was your trip?",
+   "ko": "여행은 어땠어요?"
+  },
+  {
+   "id": 298,
+   "en": "I'm still jet-lagged.",
+   "ko": "아직 시차 적응이 안 됐어요."
+  },
+  {
+   "id": 299,
+   "en": "It was a once-in-a-lifetime experience.",
+   "ko": "평생 한 번 있을 경험이었어요."
+  },
+  {
+   "id": 300,
+   "en": "I lost track of time.",
+   "ko": "시간 가는 줄 몰랐어요."
+  },
+  {
+   "id": 301,
+   "en": "Time flies.",
+   "ko": "시간 정말 빠르네요."
+  },
+  {
+   "id": 302,
+   "en": "It's getting late.",
+   "ko": "시간이 늦었네요."
+  },
+  {
+   "id": 303,
+   "en": "I should get going.",
+   "ko": "이제 가 봐야겠어요."
+  },
+  {
+   "id": 304,
+   "en": "Drive safely.",
+   "ko": "조심히 운전하세요."
+  },
+  {
+   "id": 305,
+   "en": "Let me know when you get home.",
+   "ko": "집에 도착하면 알려 줘요."
+  },
+  {
+   "id": 306,
+   "en": "Sweet dreams.",
+   "ko": "좋은 꿈 꿔요."
+  }
+ ]
+}

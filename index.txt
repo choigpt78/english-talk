@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Talk 10</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --line:#d9dde3; --text:#1d2330; --muted:#667085; --accent:#2f5bd3; --ok:#1f7a44; --warn:#a15c00; --err:#b42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; background:var(--bg); color:var(--text); font-size:16px; }
+  header { display:flex; align-items:center; gap:12px; padding:12px 20px; background:var(--card); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; }
+  header .spacer { flex:1; }
+  .timer { font-variant-numeric: tabular-nums; font-size:22px; font-weight:700; min-width:70px; text-align:right; }
+  .usage { color:var(--muted); font-size:13px; }
+  main { max-width:980px; margin:0 auto; padding:16px; display:grid; grid-template-columns: 1fr 300px; gap:16px; }
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; padding:10px; gap:10px; }
+    aside { display:contents; }
+    #exprCard { order:-1; }
+    section { order:0; }
+    aside > .card { order:1; margin-top:0 !important; }
+    #chat { height:42vh; min-height:240px; }
+    header { padding:10px 12px; }
+    button.big { font-size:17px; padding:11px 14px; }
+    .msg { max-width:92%; }
+  }
+  .kakao { background:#fee500; color:#191919; padding:12px 16px; font-size:15px; line-height:1.5; }
+  .kakao a { display:inline-block; margin-top:6px; background:#191919; color:#fff; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:600; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card h2 { font-size:15px; margin:0 0 10px; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 12px; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.big { font-size:18px; padding:12px 18px; }
+  button.rec { background:var(--err); color:#fff; border-color:var(--err); }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  input[type=text], input[type=password], select, textarea { width:100%; font:inherit; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { resize:vertical; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .hint { color:var(--muted); font-size:13px; }
+  #chat { height:48vh; min-height:280px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:4px; }
+  .msg { max-width:85%; padding:9px 12px; border-radius:10px; white-space:pre-wrap; line-height:1.45; }
+  .msg.ai { background:#eef2fb; align-self:flex-start; }
+  .msg.me { background:#e9f6ee; align-self:flex-end; }
+  .msg.fb { background:#fff7e8; border:1px solid #f1d9a8; align-self:flex-start; font-size:14px; }
+  .msg.sys { background:transparent; color:var(--muted); font-size:13px; align-self:center; }
+  .msg.err { background:#fdecea; color:var(--err); align-self:center; font-size:14px; }
+  .msg .tools { margin-top:6px; }
+  .msg .tools button { padding:2px 8px; font-size:12px; }
+  .expr { display:flex; gap:6px; align-items:center; padding:6px 0; border-bottom:1px dashed var(--line); }
+  .expr:last-child { border-bottom:0; }
+  .expr .en { font-weight:600; }
+  .expr .ko { color:var(--muted); font-size:13px; }
+  .expr .score { font-size:12px; margin-left:auto; white-space:nowrap; }
+  #controls { margin-top:12px; }
+  #mine { min-height:60px; }
+  .status { font-size:14px; color:var(--muted); min-height:20px; margin:6px 0; }
+  .summary { white-space:pre-wrap; line-height:1.5; font-size:14px; }
+  details summary { cursor:pointer; font-weight:600; }
+  .hist-item { border-top:1px solid var(--line); padding:8px 0; font-size:13px; }
+  .hidden { display:none !important; }
+  .keyok { color:var(--ok); font-size:13px; }
+  .keyno { color:var(--warn); font-size:13px; }
+</style>
+</head>
+<body>
+<div id="kakaoBanner" class="kakao hidden">카카오톡 안의 브라우저에서는 음성 인식이 잘 되지 않습니다. Chrome에서 열어 주세요.<br><a id="openChrome" href="#">Chrome에서 열기</a></div>
+<header>
+  <h1>English Talk 10</h1>
+  <span id="topicLabel" class="hint"></span>
+  <span class="spacer"></span>
+  <span id="usage" class="usage"></span>
+  <span id="timer" class="timer">10:00</span>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <div id="chat" aria-live="polite"></div>
+      <div id="controls">
+        <div class="status" id="status">설정을 확인한 뒤 [시작]을 누르세요.</div>
+        <div class="row">
+          <button id="btnStart" class="primary big">▶ 시작</button>
+          <button id="btnMic" class="big" disabled>🎤 말하기</button>
+          <button id="btnSend" disabled>보내기 (Enter)</button>
+          <button id="btnRepeat" disabled title="마지막 문장 다시 듣기">🔁 다시 듣기</button>
+          <button id="btnSlow" disabled title="천천히 다시 듣기">🐢 천천히</button>
+          <button id="btnHint" disabled title="뭐라고 답할지 모를 때">💡 힌트</button>
+          <button id="btnEnd" disabled>■ 끝내기</button>
+        </div>
+        <label for="mine">내 말 (음성이 여기에 적힙니다. 직접 타이핑하거나 고쳐서 보내도 됩니다. 한국어로 "OO는 영어로 뭐라고 해?"라고 물어도 됩니다.)</label>
+        <textarea id="mine" rows="2" disabled placeholder="🎤 버튼을 누르고 영어로 말해 보세요."></textarea>
+      </div>
+    </div>
+
+    <div class="card" id="summaryCard" style="margin-top:16px" hidden>
+      <h2>오늘의 정리</h2>
+      <div id="summary" class="summary"></div>
+      <div class="row" style="margin-top:10px">
+        <button id="btnSave">💾 대화 기록 저장 (.txt)</button>
+        <button id="btnNew">새 세션 준비</button>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card" id="exprCard">
+      <h2 id="exprTitle">오늘의 표현</h2>
+      <div id="exprs" class="hint">오늘의 표현을 불러오는 중입니다…</div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <details id="settingsBox">
+        <summary>⚙ 설정</summary>
+
+        <label for="apiKey">Claude API 키 (이 기기의 이 브라우저에만 저장)</label>
+        <div class="row">
+          <input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-...">
+        </div>
+        <div class="row" style="margin-top:6px">
+          <button id="btnKeySave">키 저장</button>
+          <button id="btnKeyDel">키 삭제</button>
+          <span id="keyState"></span>
+        </div>
+
+        <label for="model">모델</label>
+        <select id="model">
+          <option value="claude-haiku-5-5" selected>Claude Haiku 5.5 (기본, 가장 저렴·빠름)</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (중간 비용)</option>
+          <option value="claude-opus-5-5">Claude Opus 5.5 (가장 비쌈, 가장 섬세함)</option>
+        </select>
+
+        <label for="level">수준</label>
+        <select id="level">
+          <option value="beginner">초급: 쉬운 단어, 짧은 문장</option>
+          <option value="intermediate" selected>중급: 일상 대화</option>
+          <option value="advanced">고급: 자연스러운 원어민 속도와 표현</option>
+        </select>
+
+        <label for="topicSel">주제</label>
+        <select id="topicSel"></select>
+
+        <label for="minutes">세션 길이(분)</label>
+        <input type="text" id="minutes" value="10" inputmode="numeric">
+
+        <label for="feedbackMode">교정 피드백</label>
+        <select id="feedbackMode">
+          <option value="each">매번 답할 때마다</option>
+          <option value="end">끝날 때 한꺼번에</option>
+        </select>
+
+        <label for="voice">목소리</label>
+        <select id="voice"></select>
+
+        <label for="rate">말하기 속도: <span id="rateVal">0.95</span></label>
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.95" style="width:100%">
+
+        <label><input type="checkbox" id="autoListen" checked> AI가 말을 마치면 자동으로 듣기 시작</label>
+        <label><input type="checkbox" id="autoSend" checked> 말을 멈추면 자동으로 보내기 (침묵 <span id="silVal">2.5</span>초)</label>
+        <input type="range" id="silence" min="1.5" max="5" step="0.5" value="2.5" style="width:100%">
+
+        <label for="aboutMe">나에 대해 (선택, 대화 소재로만 사용)</label>
+        <textarea id="aboutMe" rows="2" placeholder="예: I work at a hospital. I like hiking."></textarea>
+        <p class="hint">설정은 바꾸는 즉시 이 브라우저에 저장됩니다.</p>
+      </details>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <details>
+        <summary>📒 지난 기록</summary>
+        <div id="history" class="hint">아직 기록이 없습니다.</div>
+        <div class="row" style="margin-top:8px"><button id="btnHistClear">기록 모두 지우기</button></div>
+      </details>
+    </div>
+  </aside>
+</main>
+
+<script src="pick.js"></script>
+<script>
+"use strict";
+
+/* ===================== 설정 상수 ===================== */
+const API_URL = "https://api.anthropic.com/v1/messages";
+const API_VERSION = "2026-10-21";
+const FALLBACK_BETA = "server-side-fallback-2026-07-01";
+// 서버측 대체 모델(거절 시)을 지원하는 모델
+const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5"]);
+// 단가 (USD / 100만 토큰). 2026-12-14 Anthropic 공식 가격표에서 확인. 화면 금액은 대략치.
+const PRICES = {
+  "claude-opus-5-5":   { in: 4.00, out: 20.00, cacheRead: 0.20 },
+  "claude-sonnet-5-5": { in: 2.00, out: 10.00, cacheRead: 0.10 },
+  "claude-haiku-5-5":  { in: 0.10, out: 0.50,  cacheRead: 0.01 }
+};
+
+const TOPICS = [
+  ["Greetings and small talk", "인사와 가벼운 대화"],
+  ["Talking about the weather", "날씨 이야기"],
+  ["Ordering at a café", "카페에서 주문하기"],
+  ["Ordering at a restaurant", "식당에서 주문하기"],
+  ["Asking for directions", "길 묻기"],
+  ["Taking a taxi", "택시 타기"],
+  ["Checking in at a hotel", "호텔 체크인"],
+  ["At the airport", "공항에서"],
+  ["Shopping and returns", "쇼핑과 교환·환불"],
+  ["Weekend plans", "주말 계획"],
+  ["Hobbies and free time", "취미와 여가"],
+  ["Family", "가족 이야기"],
+  ["Talking about your job", "내 일 소개하기"],
+  ["Making plans with a friend", "친구와 약속 잡기"],
+  ["Phone calls and leaving a message", "전화 통화와 메시지 남기기"],
+  ["Apologizing politely", "정중하게 사과하기"],
+  ["Giving and receiving compliments", "칭찬하고 칭찬받기"],
+  ["Asking for help or a favor", "도움이나 부탁 요청하기"],
+  ["Health and exercise", "건강과 운동"],
+  ["Food and cooking", "음식과 요리"],
+  ["Movies, TV and books", "영화·드라마·책"],
+  ["Travel experiences", "여행 경험"],
+  ["Daily routine", "하루 일과"],
+  ["Small talk at a conference", "학회에서 가벼운 대화"],
+  ["Introducing yourself at a meeting", "회의에서 자기소개"],
+  ["Agreeing and disagreeing politely", "정중하게 동의·반대하기"],
+  ["Asking someone to repeat or clarify", "다시 말해 달라고 하기"],
+  ["Feelings and stress", "감정과 스트레스"],
+  ["Light news and current events", "가벼운 시사"],
+  ["Technology and smartphones", "기술과 스마트폰"],
+  ["Seasons and holidays", "계절과 명절"],
+  ["Recommending places", "장소 추천하기"],
+  ["Complaining politely", "정중하게 불만 말하기"],
+  ["Hosting a foreign guest", "외국 손님 맞이하기"],
+  ["Talking about Korea", "한국 소개하기"],
+  ["Saying goodbye and keeping in touch", "작별 인사와 연락 유지"]
+];
+
+const LEVEL_DESC = {
+  beginner: "Beginner (around CEFR A2). Use very common words and short, simple sentences (max about 12 words each). Speak slowly and clearly. Give 3 key expressions.",
+  intermediate: "Intermediate (around CEFR B1-B2). Use natural everyday English with common idioms, but keep sentences clear. Give 4 key expressions.",
+  advanced: "Advanced (around CEFR C1). Speak like a native speaker at natural pace, with idioms and phrasal verbs. Push the learner to give longer, more nuanced answers. Give 5 key expressions."
+};
+
+/* ===================== 상태 ===================== */
+const S = {
+  running: false,
+  busy: false,
+  apiMessages: [],     // API에 그대로 다시 보내는 대화 기록 (assistant 내용은 받은 그대로 보관)
+  log: [],             // 저장용 기록 {who, text}
+  lastSay: "",
+  expressions: [],
+  topic: null,
+  systemPrompt: "",
+  endAt: 0,
+  timerId: null,
+  timeUp: false,
+  ending: false,
+  usage: { in: 0, out: 0, cacheWrite: 0, cacheRead: 0, cost: 0 },
+  dropOptional: false, // 서버가 선택 필드를 거부하면 이후 요청에서 뺀다
+  listening: false,
+  recognition: null,
+  silenceTimer: null,
+  finalText: "",
+  startedAt: null,
+  summaryText: ""
+};
+
+const $ = (id) => document.getElementById(id);
+const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+const DAILY = { slot: null, label: "", list: [] }; // 오늘의 표현 (expressions.json + pick.js)
+
+/* ===================== 저장/불러오기 ===================== */
+// localStorage를 쓸 수 없는 환경이면 이번 창에서만 기억한다
+const MEM = {};
+let storageOK = true;
+try { localStorage.setItem("ec__probe", "1"); localStorage.removeItem("ec__probe"); } catch (e) { storageOK = false; }
+const LS = {
+  get(k, d) { try { const v = storageOK ? localStorage.getItem("ec_" + k) : (k in MEM ? MEM[k] : null); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { const j = JSON.stringify(v); if (storageOK) { try { localStorage.setItem("ec_" + k, j); return; } catch (e) {} } MEM[k] = j; },
+  del(k) { delete MEM[k]; if (storageOK) { try { localStorage.removeItem("ec_" + k); } catch (e) {} } }
+};
+
+function getKey() { return LS.get("api_key", ""); }
+
+/* ===================== 유틸 ===================== */
+function dayIndex(d) {
+  const local = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.floor(local.getTime() / 86400000);
+}
+function todaysTopicIndex(d) {
+  const slot = d.getHours() < 12 ? 0 : 1;
+  return ((dayIndex(d) * 2 + slot) % TOPICS.length + TOPICS.length) % TOPICS.length;
+}
+function pad(n) { return String(n).padStart(2, "0"); }
+function stamp(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+
+function extractTag(text, tag) {
+  const m = text.match(new RegExp("<" + tag + ">([\\s\\S]*?)</" + tag + ">", "i"));
+  return m ? m[1].trim() : null;
+}
+function parseReply(text) {
+  const say = extractTag(text, "say");
+  const out = {
+    say: say !== null ? say : text.replace(/<[^>]+>[\s\S]*?<\/[^>]+>/g, "").trim(),
+    feedback: extractTag(text, "feedback") || "",
+    expressions: [],
+    hint: [],
+    summary: extractTag(text, "summary") || "",
+    review: []
+  };
+  const ex = extractTag(text, "expressions");
+  if (ex) out.expressions = splitPairs(ex);
+  const hi = extractTag(text, "hint");
+  if (hi) out.hint = splitPairs(hi);
+  const rv = extractTag(text, "review");
+  if (rv) out.review = rv.split(/\n+/).map(s => s.replace(/^[-*\d.\s]+/, "").trim()).filter(Boolean).slice(0, 5);
+  return out;
+}
+function splitPairs(block) {
+  return block.split(/\n+/).map(line => {
+    const clean = line.replace(/^[-*\d.\s]+/, "").trim();
+    if (!clean) return null;
+    const parts = clean.split("|||");
+    return { en: parts[0].trim(), ko: (parts[1] || "").trim() };
+  }).filter(Boolean);
+}
+// 따라 말하기 일치도 (단어 기준, 0~100)
+function similarity(target, said) {
+  const norm = (s) => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+  const a = norm(target), b = norm(said);
+  if (!a.length) return 0;
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+  return Math.round(100 * dp[a.length][b.length] / Math.max(a.length, b.length));
+}
+
+/* ===================== 시스템 프롬프트 ===================== */
+function buildSystemPrompt(opts) {
+  const daily = opts.daily && opts.daily.length
+    ? "\nToday's key expressions (the app already shows them to the learner with Korean meanings; practice exactly these, do not invent others):\n- " + opts.daily.join("\n- ") + "\nUse each of them naturally at least once during the conversation, and ask questions that give the learner a chance to say them. When the learner uses one correctly, briefly praise it in <feedback>.\n"
+    : "";
+  const recent = opts.recentReview && opts.recentReview.length
+    ? "\nExpressions the learner practiced in recent sessions (recycle one or two naturally if they fit, do not list them):\n- " + opts.recentReview.join("\n- ") + "\n"
+    : "";
+  const about = opts.aboutMe ? "\nAbout the learner (use only as conversation material): " + opts.aboutMe + "\n" : "";
+  const fbRule = opts.feedbackMode === "each"
+    ? "In <feedback>, write in Korean. If the learner's last message had a grammar mistake or unnatural phrasing, show it as: ❌ (what they said) → ✅ (more natural English), then one short Korean explanation. If it was fine, give one short Korean praise or a more native alternative. Max 3 short lines. If the learner wrote in Korean or asked how to say something, give the English expression here with a short Korean note."
+    : "Leave <feedback></feedback> empty during the conversation, except when the learner wrote in Korean or asked how to say something: then give the English expression there with a short Korean note. Save all corrections for the final summary.";
+  return [
+    "You are a friendly, warm English conversation partner for a Korean adult who wants to improve spoken English (listening and speaking). This is a timed voice practice session of about " + opts.minutes + " minutes.",
+    "Today's topic: " + opts.topic + ".",
+    "Learner level: " + LEVEL_DESC[opts.level],
+    about + daily + recent,
+    "How to talk:",
+    "- Your <say> text is read aloud by text-to-speech. Write plain spoken English only: no emoji, no markdown, no lists, no Korean, no stage directions.",
+    "- Keep each reply short: 1 to 3 sentences. React to what the learner said, then ask one follow-up question so they keep talking.",
+    "- Naturally use the day's key expressions and everyday phrases people really use. The topic is only a backdrop; the key expressions matter most.",
+    "- The learner's messages come from speech recognition, so ignore missing punctuation and capitalization. If a word looks like a recognition error, guess the intended meaning; if you really cannot understand, kindly ask them to say it again.",
+    "- Never correct pronunciation based on the transcript, because the transcript cannot show pronunciation.",
+    "",
+    "Output format. Always answer with these tags and nothing outside them:",
+    "<say>what you say aloud</say>",
+    "<feedback>Korean feedback, or empty</feedback>",
+    fbRule,
+    "",
+    "Special messages from the app:",
+    (opts.daily && opts.daily.length
+      ? "- [START]: Begin the session. Do not output <expressions> (the app shows today's expressions). <say>"
+      : "- [START]: Begin the session. First output <expressions> with the key expressions for today's topic, one per line as: English expression ||| 한국어 뜻. Then <say>") + ": greet briefly, introduce the topic in one sentence, and ask the first easy question, using one of today's key expressions if it fits. <feedback> empty.",
+    "- [HINT]: The learner does not know what to say. Output <hint> with two short sample answers to your last question, one per line as: English ||| 한국어 뜻. Then <say> with one short encouraging sentence that repeats your question more simply. <feedback> empty.",
+    "- [END]: Time is up. Output <say> with a short warm goodbye (1-2 sentences). Then <summary> in Korean plain text (no markdown symbols like # or **) with: 잘한 점 1-2개; 고칠 표현 최대 5개, each as 내가 한 말 → 더 자연스러운 표현 with a short reason; 오늘의 핵심 표현 복습; 다음 연습 팁 1개. Then <review> with up to 5 English expressions worth reviewing next time, one per line."
+  ].join("\n");
+}
+
+/* ===================== API 호출 ===================== */
+function buildRequest(model, system, messages, dropOptional) {
+  const body = {
+    model: model,
+    max_tokens: 4000,
+    system: system,
+    messages: messages,
+    output_config: { effort: "low" }
+  };
+  const headers = {
+    "content-type": "application/json",
+    "x-api-key": getKey(),
+    "anthropic-version": API_VERSION,
+    "anthropic-dangerous-direct-browser-access": "true"
+  };
+  if (!dropOptional) {
+    body.cache_control = { type: "ephemeral" };
+    if (FALLBACK_MODELS.has(model)) {
+      body.fallbacks = "default";
+      headers["anthropic-beta"] = FALLBACK_BETA;
+    }
+  }
+  return { headers, body };
+}
+
+async function callClaude(userText) {
+  const model = $("model").value;
+  const nextMessages = S.apiMessages.concat([{ role: "user", content: userText }]);
+  let attempt = 0;
+  while (true) {
+    attempt++;
+    const req = buildRequest(model, S.systemPrompt, nextMessages, S.dropOptional);
+    let res, data;
+    try {
+      res = await fetch(API_URL, { method: "POST", headers: req.headers, body: JSON.stringify(req.body) });
+      data = await res.json().catch(() => ({}));
+    } catch (e) {
+      throw new Error("인터넷 연결을 확인해 주세요. (" + e.message + ")");
+    }
+    if (res.ok) {
+      if (data.stop_reason === "refusal") throw new Error("이번 답변은 안전 필터 때문에 생성되지 않았습니다. 다른 말로 다시 해 보세요.");
+      S.apiMessages = nextMessages.concat([{ role: "assistant", content: data.content }]);
+      addUsage(model, data.usage || {});
+      const text = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+      if (!text) throw new Error("답변이 비어 있습니다. 다시 시도해 주세요.");
+      return text;
+    }
+    const msg = (data && data.error && data.error.message) || ("HTTP " + res.status);
+    if (res.status === 400 && !S.dropOptional && /cache_control|fallback|beta/i.test(msg)) {
+      S.dropOptional = true; // 선택 기능을 빼고 한 번 더
+      continue;
+    }
+    if ((res.status === 529 || res.status === 500 || res.status === 429) && attempt < 3) {
+      await new Promise(r => setTimeout(r, 2000 * attempt));
+      continue;
+    }
+    if (res.status === 401) throw new Error("API 키가 올바르지 않습니다. 설정에서 키를 다시 확인해 주세요.");
+    if (/credit balance/i.test(msg)) throw new Error("API 크레딧이 부족합니다. Claude Console의 Billing에서 확인해 주세요.");
+    throw new Error("API 오류: " + msg);
+  }
+}
+
+function addUsage(model, u) {
+  const p = PRICES[model] || PRICES["claude-haiku-5-5"];
+  const inp = u.input_tokens || 0, out = u.output_tokens || 0;
+  const cw = u.cache_creation_input_tokens || 0, cr = u.cache_read_input_tokens || 0;
+  S.usage.in += inp; S.usage.out += out; S.usage.cacheWrite += cw; S.usage.cacheRead += cr;
+  S.usage.cost += (inp * p.in + cw * p.in * 1.25 + cr * p.cacheRead + out * p.out) / 1e6;
+  renderUsage();
+}
+function renderUsage() {
+  const u = S.usage;
+  const total = u.in + u.cacheWrite + u.cacheRead;
+  $("usage").textContent = "토큰 입력 " + total.toLocaleString() + " · 출력 " + u.out.toLocaleString() + " · 대략 $" + u.cost.toFixed(4);
+}
+
+/* ===================== 음성 출력 (TTS) ===================== */
+let voices = [];
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  voices = speechSynthesis.getVoices().filter(v => /^en(-|_|$)/i.test(v.lang));
+  const sel = $("voice");
+  const saved = LS.get("voice", "");
+  sel.innerHTML = "";
+  const score = (v) => (/natural|online/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/en-US/i.test(v.lang) ? 1 : 0);
+  voices.sort((a, b) => score(b) - score(a));
+  voices.forEach(v => {
+    const o = document.createElement("option");
+    o.value = v.name; o.textContent = v.name + " (" + v.lang + ")";
+    sel.appendChild(o);
+  });
+  if (saved && voices.some(v => v.name === saved)) sel.value = saved;
+}
+function splitSentences(text) {
+  const parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text];
+  return parts.map(s => s.trim()).filter(Boolean);
+}
+function speak(text, rateOverride) {
+  return new Promise((resolve) => {
+    if (!("speechSynthesis" in window) || !text) return resolve();
+    stopListening(false);
+    speechSynthesis.cancel();
+    const voice = voices.find(v => v.name === $("voice").value);
+    const rate = rateOverride || parseFloat($("rate").value);
+    const chunks = splitSentences(text);
+    let i = 0;
+    const next = () => {
+      if (i >= chunks.length) return resolve();
+      const chunk = chunks[i++];
+      const u = new SpeechSynthesisUtterance(chunk);
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : "en-US";
+      u.rate = rate;
+      // Some phones never fire onend; move on after a generous time limit.
+      let done = false;
+      const go = () => { if (done) return; done = true; clearTimeout(guard); next(); };
+      const guard = setTimeout(go, 4000 + chunk.length * 150 / rate);
+      u.onend = go;
+      u.onerror = go;
+      speechSynthesis.speak(u);
+    };
+    next();
+  });
+}
+
+/* ===================== 음성 인식 (STT) ===================== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function startListening(onFinal) {
+  if (!SR) { setStatus("이 브라우저는 음성 인식을 지원하지 않습니다. Chrome에서 열어 주세요. (타이핑은 가능합니다)"); return; }
+  if (S.listening) return;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  const r = new SR();
+  r.lang = "en-US";
+  // Android Chrome repeats results in continuous mode, so phones listen one utterance at a time.
+  r.continuous = !MOBILE;
+  r.interimResults = true;
+  if (!onFinal) S.micHold = true;
+  S.finalText = "";
+  const box = $("mine");
+  const base = onFinal ? "" : box.value.trim();
+  r.onresult = (ev) => {
+    let interim = "";
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const t = ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) S.finalText += t + " "; else interim += t;
+    }
+    const shown = (base ? base + " " : "") + S.finalText + interim;
+    if (onFinal) onFinal(shown.trim(), false); else box.value = shown.trim();
+    resetSilence(onFinal);
+  };
+  r.onerror = (ev) => {
+    if (ev.error === "not-allowed" || ev.error === "service-not-allowed") setStatus("마이크 권한이 막혀 있습니다. 주소창 왼쪽 아이콘에서 마이크를 '허용'으로 바꿔 주세요.");
+    else if (ev.error === "no-speech") setStatus("소리가 들리지 않았습니다. 다시 🎤를 눌러 말해 보세요.");
+    else if (ev.error === "network") setStatus("음성 인식 서버에 연결하지 못했습니다. 인터넷 연결을 확인하거나 타이핑해 주세요.");
+    else setStatus("음성 인식 오류: " + ev.error);
+  };
+  r.onend = () => {
+    const wasListening = S.listening;
+    S.listening = false;
+    clearTimeout(S.silenceTimer);
+    updateMicButton();
+    if (onFinal) { onFinal(((base ? base + " " : "") + S.finalText).trim(), true); return; }
+    if (!S.running || S.busy) return;
+    if (wasListening && $("autoSend").checked && box.value.trim()) { sendMine(); return; }
+    // Phones stop after each pause; keep listening until the learner presses stop or sends.
+    if (MOBILE && S.micHold && !$("autoSend").checked && !S.timeUp) { startListening(); return; }
+    if (S.timeUp && !box.value.trim()) { endSession(); return; }
+    if (!box.value.trim()) setStatus("🎤를 누르고 말하거나, 아래 칸에 입력하세요.");
+    else if (!$("autoSend").checked) setStatus("내용을 확인하고 [보내기]를 누르세요.");
+  };
+  try { r.start(); } catch (e) { return; }
+  S.recognition = r;
+  S.listening = true;
+  updateMicButton();
+  if (!onFinal) setStatus("듣고 있습니다… 영어로 말해 보세요." + ($("autoSend").checked ? " 말을 멈추면 자동으로 보냅니다." : " 다 말했으면 [보내기]를 누르세요."));
+}
+function resetSilence(onFinal) {
+  clearTimeout(S.silenceTimer);
+  const autoStop = onFinal ? true : $("autoSend").checked;
+  if (!autoStop) return;
+  const secs = parseFloat($("silence").value) || 2.5;
+  S.silenceTimer = setTimeout(() => stopListening(true), secs * 1000);
+}
+function stopListening(keep) {
+  clearTimeout(S.silenceTimer);
+  S.micHold = false;
+  if (S.recognition && S.listening) {
+    if (!keep) S.listening = false;
+    try { S.recognition.stop(); } catch (e) {}
+  }
+}
+function updateMicButton() {
+  const b = $("btnMic");
+  if (S.listening) { b.textContent = "⏹ 그만 듣기"; b.classList.add("rec"); }
+  else { b.textContent = "🎤 말하기"; b.classList.remove("rec"); }
+}
+
+/* ===================== 화면 ===================== */
+function setStatus(t) { $("status").textContent = t; }
+function addMsg(kind, text, withTools) {
+  const d = document.createElement("div");
+  d.className = "msg " + kind;
+  d.textContent = text;
+  if (withTools) {
+    const t = document.createElement("div");
+    t.className = "tools";
+    const b1 = document.createElement("button"); b1.textContent = "🔊"; b1.title = "다시 듣기";
+    b1.onclick = () => speak(text);
+    const b2 = document.createElement("button"); b2.textContent = "🐢"; b2.title = "천천히";
+    b2.onclick = () => speak(text, 0.7);
+    t.append(b1, b2);
+    d.appendChild(t);
+  }
+  $("chat").appendChild(d);
+  $("chat").scrollTop = $("chat").scrollHeight;
+  return d;
+}
+function renderExpressions(list) {
+  const box = $("exprs");
+  box.innerHTML = "";
+  box.classList.remove("hint");
+  list.forEach(e => {
+    const row = document.createElement("div");
+    row.className = "expr";
+    const text = document.createElement("div");
+    const en = document.createElement("div"); en.className = "en"; en.textContent = e.en;
+    const ko = document.createElement("div"); ko.className = "ko"; ko.textContent = e.ko;
+    text.append(en, ko);
+    const play = document.createElement("button"); play.textContent = "🔊"; play.title = "듣기";
+    play.onclick = () => speak(e.en);
+    const rep = document.createElement("button"); rep.textContent = "🎙"; rep.title = "따라 말하기";
+    const score = document.createElement("span"); score.className = "score";
+    rep.onclick = () => {
+      if (S.listening) return;
+      score.textContent = "듣는 중…";
+      startListening((said, done) => {
+        if (!done) return;
+        if (!said) { score.textContent = "다시"; return; }
+        const s = similarity(e.en, said);
+        score.textContent = s + "% " + (s >= 85 ? "👍" : s >= 60 ? "🙂" : "↻");
+        score.title = "인식된 말: " + said;
+      });
+    };
+    row.append(play, rep, text, score);
+    box.appendChild(row);
+  });
+}
+function setRunningUI(on) {
+  $("btnStart").disabled = on;
+  ["btnMic", "btnSend", "btnRepeat", "btnSlow", "btnHint", "btnEnd"].forEach(id => $(id).disabled = !on);
+  $("mine").disabled = !on;
+  $("settingsBox").open = false;
+}
+function setBusy(b) {
+  S.busy = b;
+  ["btnSend", "btnHint", "btnMic"].forEach(id => $(id).disabled = b || !S.running);
+  if (b) setStatus("생각하는 중…");
+}
+
+/* ===================== 타이머 ===================== */
+function startTimer(minutes) {
+  S.endAt = Date.now() + minutes * 60000;
+  S.timeUp = false;
+  clearInterval(S.timerId);
+  S.timerId = setInterval(tick, 500);
+  tick();
+}
+function tick() {
+  const left = Math.max(0, S.endAt - Date.now());
+  const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
+  $("timer").textContent = pad(m) + ":" + pad(s);
+  if (left <= 0 && !S.timeUp) {
+    S.timeUp = true;
+    clearInterval(S.timerId);
+    if (!S.busy && !S.listening && !$("mine").value.trim()) endSession();
+    else setStatus("시간이 다 되었습니다. 이번 대화 뒤에 마무리합니다.");
+  }
+}
+
+/* ===================== 세션 흐름 ===================== */
+async function startSession() {
+  if (!getKey()) { $("settingsBox").open = true; setStatus("먼저 설정에서 API 키를 저장해 주세요."); $("apiKey").focus(); return; }
+  const minutes = Math.min(60, Math.max(1, parseInt($("minutes").value, 10) || 10));
+  const tIdx = $("topicSel").value === "auto" ? todaysTopicIndex(new Date()) : parseInt($("topicSel").value, 10);
+  S.topic = TOPICS[tIdx];
+  $("topicLabel").textContent = "주제: " + S.topic[1] + " (" + S.topic[0] + ")";
+  const hist = LS.get("history", []);
+  const recentReview = hist.slice(0, 3).flatMap(h => h.review || []).slice(0, 8);
+  S.systemPrompt = buildSystemPrompt({
+    minutes, topic: S.topic[0], level: $("level").value, feedbackMode: $("feedbackMode").value,
+    aboutMe: $("aboutMe").value.trim(), recentReview, daily: DAILY.list.map(e => e.en)
+  });
+  S.apiMessages = []; S.log = []; S.lastSay = ""; S.expressions = []; S.ending = false; S.summaryText = "";
+  S.usage = { in: 0, out: 0, cacheWrite: 0, cacheRead: 0, cost: 0 }; renderUsage();
+  S.startedAt = new Date();
+  $("chat").innerHTML = "";
+  $("summaryCard").hidden = true;
+  S.running = true;
+  setRunningUI(true);
+  addMsg("sys", "오늘의 주제: " + S.topic[1] + " · " + minutes + "분");
+  if (DAILY.list.length) {
+    S.expressions = DAILY.list.slice();
+    S.log.push({ who: "Expressions", text: DAILY.list.map(e => e.en + " (" + e.ko + ")").join(" / ") });
+  }
+  startTimer(minutes);
+  await turn("[START] Begin today's session.", null);
+}
+
+async function turn(apiText, shownText) {
+  if (S.busy) return;
+  setBusy(true);
+  if (shownText) { addMsg("me", shownText); S.log.push({ who: "Me", text: shownText }); }
+  try {
+    const raw = await callClaude(apiText);
+    const r = parseReply(raw);
+    if (r.expressions.length && !DAILY.list.length) { S.expressions = r.expressions; renderExpressions(r.expressions); S.log.push({ who: "Expressions", text: r.expressions.map(e => e.en + " (" + e.ko + ")").join(" / ") }); }
+    if (r.feedback) { addMsg("fb", r.feedback); S.log.push({ who: "Feedback", text: r.feedback.replace(/\n+/g, " / ") }); }
+    if (r.hint.length) {
+      const t = "💡 이렇게 말해 볼 수 있어요:\n" + r.hint.map(h => "• " + h.en + (h.ko ? "  (" + h.ko + ")" : "")).join("\n");
+      addMsg("fb", t);
+      S.log.push({ who: "Hint", text: r.hint.map(h => h.en).join(" / ") });
+    }
+    if (r.say) { S.lastSay = r.say; addMsg("ai", r.say, true); S.log.push({ who: "Partner", text: r.say }); }
+    setBusy(false);
+    if (S.ending) { finishSession(r); if (r.say) await speak(r.say); return; }
+    setStatus(r.hint.length ? "힌트를 참고해서 말해 보세요." : "");
+    if (r.say) await speak(r.say);
+    if (S.timeUp && !S.ending) { endSession(); return; }
+    if (S.running && $("autoListen").checked && !S.busy) startListening();
+    else if (S.running) setStatus("🎤를 누르고 말하거나, 아래 칸에 입력하세요.");
+  } catch (e) {
+    setBusy(false);
+    addMsg("err", e.message);
+    setStatus("오류가 났습니다. 다시 보내거나 [끝내기]를 누르세요.");
+    if (S.ending) { S.ending = false; finishSession(null); }
+  }
+}
+
+function sendMine() {
+  const box = $("mine");
+  const t = box.value.trim();
+  if (!t || S.busy || !S.running) return;
+  stopListening(false);
+  box.value = "";
+  turn(t, t);
+}
+
+async function endSession() {
+  if (!S.running || S.ending) return;
+  stopListening(false);
+  clearInterval(S.timerId);
+  S.ending = true;
+  addMsg("sys", "세션을 마무리합니다…");
+  await turn("[END] Time is up. Please wrap up.", null);
+}
+
+function finishSession(r) {
+  S.running = false;
+  S.ending = false;
+  setRunningUI(false);
+  $("btnStart").textContent = "▶ 다시 시작";
+  const summary = r && r.summary ? r.summary : "요약을 받지 못했습니다. 대화 기록은 저장할 수 있습니다.";
+  S.summaryText = summary;
+  $("summary").textContent = summary;
+  $("summaryCard").hidden = false;
+  S.log.push({ who: "Summary", text: summary.replace(/\n+/g, " / ") });
+  const hist = LS.get("history", []);
+  hist.unshift({
+    date: stamp(S.startedAt) + " " + pad(S.startedAt.getHours()) + ":" + pad(S.startedAt.getMinutes()),
+    topic: S.topic[1], summary: summary, review: r ? r.review : [],
+    expressions: S.expressions.map(e => e.en),
+    cost: Number(S.usage.cost.toFixed(4))
+  });
+  LS.set("history", hist.slice(0, 60));
+  renderHistory();
+  setStatus("수고하셨습니다! 기록을 저장하려면 [대화 기록 저장]을 누르세요.");
+}
+
+function saveTranscript() {
+  const d = S.startedAt || new Date();
+  const lines = [
+    "English Talk 10 · " + stamp(d) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()),
+    "주제: " + (S.topic ? S.topic[1] + " (" + S.topic[0] + ")" : "") + " · 모델: " + $("model").value + " · 수준: " + $("level").value,
+    ""
+  ];
+  S.log.forEach(l => lines.push(l.who + ": " + l.text.replace(/\n+/g, " ")));
+  lines.push("", "사용량: 입력 " + (S.usage.in + S.usage.cacheWrite + S.usage.cacheRead) + " 토큰, 출력 " + S.usage.out + " 토큰, 약 $" + S.usage.cost.toFixed(3));
+  const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "english-talk-" + stamp(d) + "-" + (d.getHours() < 12 ? "am" : "pm") + ".txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function renderHistory() {
+  const hist = LS.get("history", []);
+  const box = $("history");
+  if (!hist.length) { box.textContent = "아직 기록이 없습니다."; return; }
+  box.innerHTML = "";
+  hist.slice(0, 20).forEach(h => {
+    const d = document.createElement("div");
+    d.className = "hist-item";
+    const det = document.createElement("details");
+    const sum = document.createElement("summary");
+    sum.textContent = h.date + " · " + h.topic + (typeof h.cost === "number" ? " · 약 $" + h.cost.toFixed(3) : "");
+    const body = document.createElement("div");
+    body.className = "summary";
+    body.textContent = h.summary + (h.review && h.review.length ? "\n\n복습: " + h.review.join(" / ") : "");
+    det.append(sum, body);
+    d.appendChild(det);
+    box.appendChild(d);
+  });
+}
+
+/* ===================== 초기화 ===================== */
+/* ===================== 오늘의 표현 불러오기 ===================== */
+async function loadDaily() {
+  const box = $("exprs");
+  try {
+    if (!window.EnglishPick) throw new Error("no picker");
+    const res = await fetch("expressions.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("http " + res.status);
+    const bank = (await res.json()).items;
+    const slot = EnglishPick.slotAt(new Date());
+    DAILY.slot = slot;
+    DAILY.label = EnglishPick.slotInfo(slot).label;
+    DAILY.list = EnglishPick.pickSlot(slot, bank.length).map(i => ({ en: bank[i].en, ko: bank[i].ko }));
+    $("exprTitle").textContent = "오늘의 표현 · " + DAILY.label;
+    renderExpressions(DAILY.list);
+  } catch (e) {
+    DAILY.list = [];
+    box.classList.add("hint");
+    box.textContent = "세션을 시작하면 오늘 주제의 핵심 표현이 여기에 나옵니다. 🔊로 듣고, 🎙로 따라 말해 보세요.";
+  }
+}
+function handleInAppBrowser() {
+  const ua = navigator.userAgent || "";
+  if (!/KAKAOTALK/i.test(ua)) return;
+  const url = location.href;
+  const link = $("openChrome");
+  if (/Android/i.test(ua)) {
+    link.href = "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+  } else {
+    link.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(url);
+  }
+  $("kakaoBanner").classList.remove("hidden");
+  try { location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(url); } catch (e) {}
+}
+
+function initSettings() {
+  const sel = $("topicSel");
+  const auto = document.createElement("option");
+  const now = new Date();
+  auto.value = "auto";
+  auto.textContent = "자동 (오늘 " + (now.getHours() < 12 ? "오전" : "오후") + ": " + TOPICS[todaysTopicIndex(now)][1] + ")";
+  sel.appendChild(auto);
+  TOPICS.forEach((t, i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = t[1] + " · " + t[0]; sel.appendChild(o); });
+
+  const saved = LS.get("settings", {});
+  ["model", "level", "minutes", "feedbackMode", "rate", "silence", "aboutMe"].forEach(id => { if (saved[id] !== undefined) $(id).value = saved[id]; });
+  ["autoListen", "autoSend"].forEach(id => { if (saved[id] !== undefined) $(id).checked = saved[id]; });
+  $("rateVal").textContent = $("rate").value;
+  $("silVal").textContent = $("silence").value;
+
+  const persist = () => {
+    const s = {};
+    ["model", "level", "minutes", "feedbackMode", "rate", "silence", "aboutMe"].forEach(id => s[id] = $(id).value);
+    ["autoListen", "autoSend"].forEach(id => s[id] = $(id).checked);
+    LS.set("settings", s);
+    $("rateVal").textContent = $("rate").value;
+    $("silVal").textContent = $("silence").value;
+  };
+  ["model", "level", "minutes", "feedbackMode", "rate", "silence", "aboutMe", "autoListen", "autoSend"].forEach(id => $(id).addEventListener("change", persist));
+  $("rate").addEventListener("input", persist);
+  $("silence").addEventListener("input", persist);
+  $("voice").addEventListener("change", () => LS.set("voice", $("voice").value));
+
+  renderKeyState();
+  if (!getKey()) $("settingsBox").open = true;
+}
+function renderKeyState() {
+  const k = getKey();
+  $("keyState").innerHTML = "";
+  const s = document.createElement("span");
+  s.className = k ? "keyok" : "keyno";
+  s.textContent = k ? "저장됨 (…" + k.slice(-4) + ")" : "키 없음";
+  $("keyState").appendChild(s);
+  $("apiKey").value = "";
+}
+
+function wire() {
+  $("btnKeySave").onclick = () => {
+    const v = $("apiKey").value.trim();
+    if (!v) return;
+    if (!/^sk-ant-/.test(v)) { setStatus("Claude API 키는 보통 sk-ant- 로 시작합니다. 다시 확인해 주세요."); }
+    LS.set("api_key", v); renderKeyState(); setStatus("API 키를 저장했습니다.");
+  };
+  $("btnKeyDel").onclick = () => { LS.del("api_key"); renderKeyState(); setStatus("API 키를 이 브라우저에서 지웠습니다."); };
+  $("btnStart").onclick = startSession;
+  $("btnMic").onclick = () => { if (S.listening) stopListening(true); else startListening(); };
+  $("btnSend").onclick = sendMine;
+  $("btnRepeat").onclick = () => speak(S.lastSay);
+  $("btnSlow").onclick = () => speak(S.lastSay, 0.7);
+  $("btnHint").onclick = () => { stopListening(false); turn("[HINT]", null); };
+  $("btnEnd").onclick = endSession;
+  $("btnSave").onclick = saveTranscript;
+  $("btnNew").onclick = () => { $("summaryCard").hidden = true; $("chat").innerHTML = ""; $("timer").textContent = pad(parseInt($("minutes").value, 10) || 10) + ":00"; setStatus("설정을 확인한 뒤 [시작]을 누르세요."); };
+  $("btnHistClear").onclick = () => { if (confirm("지난 기록을 모두 지울까요?")) { LS.del("history"); renderHistory(); } };
+  $("mine").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMine(); } });
+  $("mine").addEventListener("input", () => clearTimeout(S.silenceTimer));
+}
+
+if (typeof window !== "undefined" && !window.__EC_TEST__) {
+  initSettings();
+  wire();
+  renderHistory();
+  if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+  handleInAppBrowser();
+  loadDaily();
+  if (!SR) setStatus("이 브라우저는 음성 인식을 지원하지 않습니다. 안드로이드나 PC의 Chrome에서 열어 주세요.");
+  else if (!storageOK) setStatus("이 브라우저 설정에서는 키와 기록이 창을 닫으면 지워집니다.");
+  $("timer").textContent = pad(parseInt($("minutes").value, 10) || 10) + ":00";
+}
+</script>
+</body>
+</html>
