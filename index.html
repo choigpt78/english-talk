@@ -258,6 +258,7 @@ const S = {
   listening: false,
   recognition: null,
   silenceTimer: null,
+  idleRestarts: 0, // 말이 없어 마이크가 저절로 꺼진 뒤 다시 켠 횟수
   finalText: "",
   startedAt: null,
   summaryText: ""
@@ -513,6 +514,8 @@ function startListening(onFinal) {
   const box = $("mine");
   const base = onFinal ? "" : box.value.trim();
   r.onresult = (ev) => {
+    if (S.recognition !== r) return;
+    S.idleRestarts = 0;
     let interim = "";
     for (let i = ev.resultIndex; i < ev.results.length; i++) {
       const t = ev.results[i][0].transcript;
@@ -523,12 +526,16 @@ function startListening(onFinal) {
     resetSilence(onFinal);
   };
   r.onerror = (ev) => {
+    if (S.recognition !== r) return;
+    r.lastError = ev.error;
+    if (ev.error === "no-speech" || ev.error === "aborted") return; // 다시 켜거나 onend에서 안내
     if (ev.error === "not-allowed" || ev.error === "service-not-allowed") setStatus("마이크 권한이 막혀 있습니다. 주소창 왼쪽 아이콘에서 마이크를 '허용'으로 바꿔 주세요.");
     else if (ev.error === "no-speech") setStatus("소리가 들리지 않았습니다. 다시 🎤를 눌러 말해 보세요.");
     else if (ev.error === "network") setStatus("음성 인식 서버에 연결하지 못했습니다. 인터넷 연결을 확인하거나 타이핑해 주세요.");
     else setStatus("음성 인식 오류: " + ev.error);
   };
   r.onend = () => {
+    if (S.recognition !== r) return; // 이미 새 마이크가 켜졌으면 옛 마이크의 종료는 무시
     const wasListening = S.listening;
     S.listening = false;
     clearTimeout(S.silenceTimer);
@@ -537,13 +544,27 @@ function startListening(onFinal) {
     if (!S.running || S.busy) return;
     if (wasListening && $("autoSend").checked && box.value.trim()) { sendMine(); return; }
     // Phones stop after each pause; keep listening until the learner presses stop or sends.
-    if (MOBILE && S.micHold && !$("autoSend").checked && !S.timeUp) { startListening(); return; }
+    if (MOBILE && S.micHold && !$("autoSend").checked && !S.timeUp && box.value.trim()) { startListening(); return; }
     if (S.timeUp && !box.value.trim()) { endSession(); return; }
+    // 생각하느라 말이 늦어 마이크가 저절로 꺼지면(휴대폰은 몇 초 만에 꺼짐) 다시 켠다.
+    const blocked = r.lastError === "not-allowed" || r.lastError === "service-not-allowed" || r.lastError === "network" || r.lastError === "audio-capture";
+    if (S.micHold && !box.value.trim() && !blocked && !document.hidden) {
+      if (S.idleRestarts < 12) { S.idleRestarts++; setTimeout(() => { if (S.running && !S.busy && !S.listening && !S.timeUp) startListening(); }, 300); return; }
+      setStatus("한동안 말이 없어 듣기를 멈췄습니다. 🎤 말하기를 누르면 이어집니다.");
+      return;
+    }
+    if (blocked) return; // onerror가 남긴 안내를 그대로 둔다
     if (!box.value.trim()) setStatus("🎤를 누르고 말하거나, 아래 칸에 입력하세요.");
     else if (!$("autoSend").checked) setStatus("내용을 확인하고 [보내기]를 누르세요.");
   };
-  try { r.start(); } catch (e) { return; }
   S.recognition = r;
+  try { r.start(); } catch (e) {
+    // 휴대폰에서 음성 출력 직후에는 마이크가 아직 안 풀려 있을 수 있다. 잠시 뒤 한 번 더.
+    S.recognition = null;
+    if (!onFinal && !S.startRetry) { S.startRetry = true; setTimeout(() => { S.startRetry = false; if (S.running && !S.busy && !S.listening) startListening(); }, 600); }
+    else setStatus("마이크를 켜지 못했습니다. 🎤 말하기를 눌러 주세요.");
+    return;
+  }
   S.listening = true;
   updateMicButton();
   if (!onFinal) setStatus("듣고 있습니다… 영어로 말해 보세요." + ($("autoSend").checked ? " 말을 멈추면 자동으로 보냅니다." : " 다 말했으면 [보내기]를 누르세요."));
@@ -700,7 +721,12 @@ async function turn(apiText, shownText) {
     setStatus(r.hint.length ? "힌트를 참고해서 말해 보세요." : "");
     if (r.say) await speak(r.say);
     if (S.timeUp && !S.ending) { endSession(); return; }
-    if (S.running && $("autoListen").checked && !S.busy) startListening();
+    S.idleRestarts = 0;
+    if (S.running && $("autoListen").checked && !S.busy) {
+      // 휴대폰은 음성 출력이 끝난 직후 마이크를 바로 켜면 실패하는 일이 있어 잠깐 기다린다.
+      if (MOBILE) setTimeout(() => { if (S.running && !S.busy && !S.listening) startListening(); }, 350);
+      else startListening();
+    }
     else if (S.running) setStatus("🎤를 누르고 말하거나, 아래 칸에 입력하세요.");
   } catch (e) {
     setBusy(false);
